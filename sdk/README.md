@@ -7,7 +7,7 @@ to WebAssembly; the SDK adds version pinning and integrity verification.
 ## Install-free usage (CDN)
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.0/sdk/mozhi-sdk.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.2/sdk/mozhi-sdk.js"></script>
 <script>
     MozhiSDK.createFromCDN({
         version: "v3.19.0",   // exact release — "latest" is rejected on purpose
@@ -24,7 +24,7 @@ ES modules:
 
 ```js
 import { Mozhi, createFromCDN, verifyIntegrity } from
-    "https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.0/sdk/mozhi-sdk.mjs";
+    "https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.2/sdk/mozhi-sdk.mjs";
 
 const mz = await createFromCDN({ version: "v3.19.0", worker: true });
 const result = await mz.run(`

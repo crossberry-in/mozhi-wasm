@@ -15,11 +15,11 @@
  * The default asset path resolves relative to THIS module URL, so a
  * version-pinned CDN directory keeps every asset pinned to the same release:
  *
- *   https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.0/dist/mozhi.mjs
+ *   https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.2/dist/mozhi.mjs
  *     → automatically pairs with …/wasm/dist/mozhi.wasm and mozhi.worker.js
  */
 
-export const RUNTIME_VERSION = '3.19.1';
+export const RUNTIME_VERSION = '3.19.2';
 
 const DEFAULT_WASM_TIMEOUT_MS = 30000;
 
