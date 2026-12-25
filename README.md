@@ -11,7 +11,8 @@ This repo is what jsDelivr serves — it holds the built, ready-to-embed SDK.
 
 - Language: run the mozhi-fast bytecode VM compiled to `wasm32-unknown-unknown`
 - Glue: hand-written, dependency-free JS (streaming instantiation + ArrayBuffer fallback)
-- Hosts: classic `<script>`, ES modules, Web Workers, Node.js ≥ 18
+- Hosts: classic `<script>` / UMD global, ES modules, Web Workers,
+  Node.js ≥ 18 (ESM and CommonJS)
 - Platforms: any browser or Node.js host — Windows, macOS, Linux, Android,
   iOS, ChromeOS, Raspberry Pi OS, Termux — see [PLATFORMS.md](PLATFORMS.md)
 
@@ -112,6 +113,22 @@ const result = await mz.run(`
 console.log(result.stdout);
 ```
 
+## Node.js usage — CommonJS (added in 3.19.0)
+
+`dist/mozhi.js` is UMD-style: under Node.js it exports `{ MozhiReady, create }`:
+
+```js
+const Mozhi = require("@crossberry/mozhi-wasm/dist/mozhi.js");
+// or: require("./dist/mozhi.js")
+
+const mz = await Mozhi.create();           // resolves after MozhiReady
+const r = await mz.run('print("CJS works")');
+console.log(r.stdout);
+```
+
+`runFile()` also accepts filesystem paths under Node.js (read via
+`node:fs/promises`); URLs keep using `fetch` on every host.
+
 ## SDK API (stable)
 
 ```js
@@ -126,7 +143,10 @@ await mz.loadPackage(packages);  // register virtual packages for `import`
 await mz.reset();                // drop packages + captured output
 await mz.dispose();              // terminate the worker (worker mode)
 
-mz.version                       // "mozhi-wasm 3.18.2 (mozhi-fast VM)"
+await mz.diagnostics();          // { version, sdkVersion, isWorker, memoryBytes, memoryPages, abiExports }
+
+mz.version                       // "mozhi-wasm 3.18.2 (mozhi-fast VM)" — from the WASM binary
+Mozhi.version                    // "3.19.0" — static, the SDK release this JS layer was built from
 mz.isWorker                      // true when the VM runs off-thread
 ```
 
@@ -199,6 +219,25 @@ Native CLI behavior is unchanged: the gating compiles only under
 run their top-level statements, but cross-module function calls are not yet
 supported by the mozhi-fast VM (native fast VM has the same boundary).
 
+### Error and panic behavior
+
+Compile errors and Mozhi runtime errors arrive in the result object
+(`{ ok:false, error }`) as before. Since 3.19.0, a WASM-level trap (panic)
+no longer escapes as a JavaScript exception either: `run()` / `runFile()`
+return `{ ok:false, stdout:"", error:"[mozhi] wasm trap: …", value:null,
+exitCode:-1 }` — one uniform failure shape on the main thread and in workers.
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `could not instantiate mozhi.wasm … Content-Type was "text/plain"` | host does not send `application/wasm` | harmless — the loader fell back to `ArrayBuffer`; serve `.wasm` with the right MIME for streaming |
+| `WASM runtime request failed: HTTP 404` | tag does not exist / typo in the pinned version | check `https://data.jsdelivr.com/v1/packages/gh/crossberry-in/mozhi-wasm@<tag>` |
+| `worker: true requires a Web Worker host` | `worker: true` under Node.js or a non-browser host | use the default main-thread mode (`worker: false`) |
+| `runFile: cannot read "…"` | filesystem path under a browser, or missing file under Node | use a URL in browsers; under Node check the path (relative to `process.cwd()`) |
+| integrity check fails | binary modified in transit or SHA256SUMS from another tag | re-fetch from the same version-pinned base; verify with `sdk.verifyIntegrity(binary, { version })` |
+| instance `version` shows 3.18.2 while `Mozhi.version` shows 3.19.0 | instance `version` comes from the WASM binary build; `Mozhi.version` is the JS SDK release | expected when the JS layer releases independently of the VM binary |
+
 ## Platforms
 
 The WASM runtime runs anywhere a modern browser or Node.js ≥ 18 runs —
@@ -224,6 +263,11 @@ Tests:
 ```sh
 node test/smoke.mjs --src dist           # real binary (CI)
 node test/smoke.mjs --src glue --mock    # pure-JS ABI mock, no Rust needed
+node test/umd.test.mjs                   # CommonJS entry (3.19.0)
+node test/multi-instance.mjs             # instance isolation + diagnostics
+node test/memory-stress.mjs --runs 300   # allocation/free lifecycle
+node test/ts-structure.mjs               # tsc --noEmit + declaration checks
+node test/cdn-assets.mjs --version v3.19.0   # CDN 200s + SHA256 vs SHA256SUMS
 ```
 
 ## Release automation

@@ -34,6 +34,21 @@ addition, not a replacement.
 
 ---
 
+### Native build verification status (v3.18.1 assets)
+
+| Platform | Binary present | Checksum verified | Actually executed |
+|---|---|---|---|
+| Linux x86_64 | yes | yes (`checksums-sha256.txt` match) | **yes** — `--version` → `Mozhi 3.18.0`, program run verified on x86_64 Linux |
+| Linux arm64 (incl. Raspberry Pi OS 64-bit) | yes | yes | no ARM host available in CI — static-link verification only |
+| Android / Termux arm64 | yes | yes | no device available — `mozhi-interpreter-alpine-arm64` confirmed `statically linked` (runs on any arm64 Linux userland) |
+| macOS x86_64 / arm64 | yes | yes | no macOS runner available |
+| Windows x86_64 | yes | yes | no Windows runner available |
+| WASM (all platforms) | yes | yes (`SHA256SUMS`) | **yes** — full Node.js test suite (85 assertions) against the real binary |
+
+"Executed" means the binary was actually launched and produced correct output
+on that platform during this release cycle. Untested rows have verified
+artifacts (checksummed, correct file type) but no execution claim.
+
 ## 2. Native CLI (`mz`) — prebuilt binaries
 
 Assets below are attached to the Mozhi releases on
