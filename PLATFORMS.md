@@ -104,7 +104,7 @@ Notes:
 - The static binary is self-contained — no `pkg`-installed runtime libraries
   are needed.
 - Web alternative: open the
-  [playground](https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.18.2/examples/playground/index.html)
+  [playground](https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.2/examples/playground/index.html)
   (or any page importing the SDK) in Chrome/Firefox on the same device — the
   WASM runtime needs no install at all.
 

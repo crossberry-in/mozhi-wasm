@@ -75,19 +75,19 @@ Every example in this package pins an exact tag. Example for release
 `v3.18.2` (replace with the tag your run published):
 
 ```text
-https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.18.2/dist/mozhi.min.js
-https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.18.2/dist/mozhi.wasm
-https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.18.2/dist/mozhi.mjs
-https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.18.2/sdk/mozhi-sdk.js
+https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.2/dist/mozhi.min.js
+https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.2/dist/mozhi.wasm
+https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.2/dist/mozhi.mjs
+https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.2/sdk/mozhi-sdk.js
 ```
 
 ## Browser usage — classic JavaScript
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.18.2/dist/mozhi.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.2/dist/mozhi.min.js"></script>
 <script>
     Mozhi.create({
-        wasmURL: "https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.18.2/dist/mozhi.wasm"
+        wasmURL: "https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.2/dist/mozhi.wasm"
     }).then(async (mz) => {
         await mz.run('print("Hello Mozhi!")');
     });
@@ -102,7 +102,7 @@ imported. A `mozhi-ready` event fires on `window` when the real class lands.
 
 ```js
 import { Mozhi } from
-    "https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.18.2/dist/mozhi.mjs";
+    "https://cdn.jsdelivr.net/gh/crossberry-in/mozhi-wasm@v3.19.2/dist/mozhi.mjs";
 
 const mz = await Mozhi.create();
 
